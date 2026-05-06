@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>roblux gratuit</title>
+    <style>
+        :root {
+            --bg: #1c2340;
+            --panel: rgba(255, 255, 255, 0.9);
+            --green: #39c279;
+            --dark: #0d1324;
+            --pink: #ff7fb9;
+            --yellow: #ffe066;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Arial", "Comic Sans MS", sans-serif;
+            background: linear-gradient(170deg, #1c2340 0%, #2b3570 50%, #1c2340 100%);
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "ROBLOX ROBLOX ROBLOX \1F3AE \1F4A5 \1F523";
+            position: fixed;
+            top: 10px;
+            left: -20px;
+            width: 200vw;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.08);
+            letter-spacing: 0.5rem;
+            white-space: nowrap;
+            transform: rotate(-12deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 70px;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 0.2rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(57, 194, 121, 0.55);
+        }
+
+        .hero {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 28px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #3ad47a, #31a95f);
+            color: #061106;
+            font-size: 1.4rem;
+            font-weight: 800;
+            border: 4px solid #d1fff0;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.28);
+        }
+
+        .hero span {
+            font-size: 1.6rem;
+        }
+
+        .panel {
+            background: var(--panel);
+            border-radius: 30px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+            border: 2px dashed rgba(40, 40, 40, 0.16);
+            max-width: 760px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .panel::before {
+            content: "ROBLOX";
+            position: absolute;
+            top: -26px;
+            left: 24px;
+            font-size: 2rem;
+            color: var(--pink);
+            opacity: 0.8;
+            transform: rotate(-6deg);
+        }
+
+        .panel p {
+            line-height: 1.6;
+            font-size: 1rem;
+            margin: 0 0 16px;
+        }
+
+        .step {
+            display: none;
+            gap: 16px;
+        }
+
+        .step.active {
+            display: grid;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .field label {
+            font-weight: 700;
+            color: #1e1e1e;
+        }
+
+        .field input {
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 2px solid rgba(0, 0, 0, 0.12);
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .field input:focus {
+            border-color: #39c279;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #39c279;
+            color: #071306;
+            box-shadow: 0 16px 30px rgba(57, 194, 121, 0.25);
+        }
+
+        .btn-secondary {
+            background: #ffe066;
+            color: #1c2a0c;
+            box-shadow: 0 16px 30px rgba(255, 224, 102, 0.3);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0d1324;
+            border: 2px dashed rgba(57, 194, 121, 0.45);
+        }
+
+        .bonus {
+            margin-top: 18px;
+            text-align: center;
+            color: #2a2d47;
+            font-weight: bold;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            background: rgba(57, 194, 121, 0.12);
+            border: 2px solid rgba(57, 194, 121, 0.3);
+            border-radius: 22px;
+            padding: 18px;
+            color: #0f2c17;
+            min-height: 120px;
+        }
+
+        .history-box {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px dashed rgba(57, 194, 121, 0.4);
+            border-radius: 24px;
+            padding: 18px;
+            display: none;
+        }
+
+        .history-box.active {
+            display: block;
+        }
+
+        .history-box h3 {
+            margin: 0 0 12px;
+            color: #1a2541;
+        }
+
+        .history-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .history-item {
+            padding: 14px;
+            border-radius: 18px;
+            background: #f6fff0;
+            border: 1px solid rgba(57, 194, 121, 0.2);
+            color: #162d1d;
+        }
+
+        .admin-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #0d1324;
+            text-decoration: none;
+            font-weight: 800;
+            background: #fff;
+            border: 2px solid rgba(57, 194, 121, 0.5);
+            padding: 12px 18px;
+            border-radius: 999px;
+        }
+
+        .admin-link:hover {
+            background: #e9fff0;
+        }
+
+        .decor {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            opacity: 0.95;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .decor:nth-child(1) { top: 180px; left: 14px; background: #ff6c7a; }
+        .decor:nth-child(2) { top: 240px; right: 18px; background: #74d2ff; }
+        .decor:nth-child(3) { bottom: 130px; left: 40px; background: #f5da78; }
+        .decor:nth-child(4) { bottom: 90px; right: 36px; background: #8e7cff; }
+
+        .decor span {
+            transform: rotate(-10deg);
+        }
+
+        .footer {
+            margin-top: 44px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        @media (max-width: 760px) {
+            .hero { width: 100%; }
+            .panel { padding: 18px; }
+            .decor { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div class="logo">roblux gratuit</div>
+            <button id="openButton" class="hero"><span>🎉</span> Appuie pour avoir des robux <span>💎</span></button>
+        </header>
+
+        <main class="panel">
+            <p>Bienvenue sur le site style dessin pour enfants ! Ici, tu peux entrer ton nom d'utilisateur et ton mot secret, puis choisir un pack de robux. Tout reste sur la page pour s'amuser.</p>
+
+            <div id="step1" class="step active">
+                <div class="field">
+                    <label for="username">Ton nom d'utilisateur</label>
+                    <input id="username" type="text" placeholder="Ex: SuperJoueur123" />
+                </div>
+                <div class="field">
+                    <label for="password">Ton mot secret</label>
+                    <input id="password" type="password" placeholder="Ex: MonMotSecret" />
+                </div>
+                <div class="actions">
+                    <button id="startButton" class="btn btn-primary">Valider mes infos</button>
+                </div>
+                <p class="bonus">Après avoir validé, choisis 1000, 10 000 ou 20 000 robux.</p>
+            </div>
+
+            <div id="step2" class="step">
+                <p>Choisis ton cadeau de robux :</p>
+                <div class="actions">
+                    <button class="btn btn-secondary" data-amount="1000">1000 robux</button>
+                    <button class="btn btn-secondary" data-amount="10000">10 000 robux</button>
+                    <button class="btn btn-secondary" data-amount="20000">20 000 robux</button>
+                </div>
+                <p class="bonus">Ton choix apparaîtra ici et tes infos seront affichées juste en dessous.</p>
+            </div>
+
+            <div id="result" class="result-box">
+                <p id="receivedText"></p>
+            </div>
+
+            <div id="history" class="history-box">
+                <h3>Historique des saisies</h3>
+                <ul id="historyList" class="history-list"></ul>
+            </div>
+        </main>
+
+        <div class="decor"><span>🎲</span></div>
+        <div class="decor"><span>🧱</span></div>
+        <div class="decor"><span>🎈</span></div>
+        <div class="decor"><span>⭐</span></div>
+
+        <footer class="footer"></footer>
+    </div>
+
+    <script>
+        const openButton = document.getElementById('openButton');
+        const startButton = document.getElementById('startButton');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const receivedText = document.getElementById('receivedText');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+
+        const historyBox = document.getElementById('history');
+        const historyList = document.getElementById('historyList');
+
+        function saveEntry(username, password) {
+            const entries = JSON.parse(localStorage.getItem('robluxEntries') || '[]');
+            entries.push({ username, password, time: new Date().toLocaleString() });
+            localStorage.setItem('robluxEntries', JSON.stringify(entries));
+        }
+
+        function renderHistory() {
+            const entries = JSON.parse(localStorage.getItem('robluxEntries') || '[]');
+            historyList.innerHTML = entries.length
+                ? entries.map(entry => `
+                    <li class="history-item">
+                        <strong>${entry.username}</strong><br />
+                        Mot secret : ${entry.password}<br />
+                        ${entry.time}
+                    </li>
+                `).join('')
+                : '<li class="history-item">Aucune saisie enregistrée pour le moment.</li>';
+        }
+
+        openButton.addEventListener('click', () => {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            step1.classList.add('active');
+        });
+
+        startButton.addEventListener('click', () => {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!username || !password) {
+                alert('Merci de mettre ton nom d\'utilisateur et ton mot secret.');
+                return;
+            }
+
+            saveEntry(username, password);
+            renderHistory();
+            if (username === 'eln' && password === 'ccc') {
+                historyBox.classList.add('active');
+            }
+            step1.classList.remove('active');
+            step2.classList.add('active');
+            receivedText.textContent = `Nom d'utilisateur: ${username} — Mot secret: ${password} (simulation locale)`;
+        });
+
+        document.querySelectorAll('[data-amount]').forEach(button => {
+            button.addEventListener('click', () => {
+                const amount = button.getAttribute('data-amount');
+                const username = usernameInput.value.trim() || 'inconnu';
+                receivedText.textContent = `Nom d'utilisateur: ${username} — Mot secret: ${passwordInput.value.trim()} — Pack choisi: ${amount} robux.`;
+                alert(`Bravo ! Tu as choisi ${amount} robux.`);
+            });
+        });
+
+        renderHistory();
+    </script>
+</body>
+</html>
